@@ -15,6 +15,61 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* Light mode colors */
+  --bg-gradient-start: #3b82f6;
+  --bg-gradient-end: #1e40af;
+  --card-bg: #ffffff;
+  --card-shadow: rgba(0, 0, 0, 0.2);
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --border-color: #e0e0e0;
+  --input-bg: #ffffff;
+  --input-border: #ddd;
+  --disabled-bg: #e9ecef;
+  --set-card-bg: #f8f9fa;
+  --set-card-completed: #d4edda;
+  --progress-bg: #e0e0e0;
+  --back-button-bg: #e0e0e0;
+  --back-button-hover: #d0d0d0;
+}
+
+html.dark-mode {
+  /* Dark mode colors (manual override) */
+  --bg-gradient-start: #1a1a2e;
+  --bg-gradient-end: #16213e;
+  --card-bg: #0f3460;
+  --card-shadow: rgba(0, 0, 0, 0.5);
+  --text-primary: #e4e4e4;
+  --text-secondary: #b8b8b8;
+  --border-color: #2d3748;
+  --input-bg: #1a202c;
+  --input-border: #4a5568;
+  --disabled-bg: #2d3748;
+  --set-card-bg: #1a202c;
+  --set-card-completed: #2d4a3e;
+  --progress-bg: #2d3748;
+  --back-button-bg: #2d3748;
+  --back-button-hover: #4a5568;
+}
+
+html.light-mode {
+  /* Explicitly set light mode colors */
+  --bg-gradient-start: #3b82f6;
+  --bg-gradient-end: #1e40af;
+  --card-bg: #ffffff;
+  --card-shadow: rgba(0, 0, 0, 0.2);
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --border-color: #e0e0e0;
+  --input-bg: #ffffff;
+  --input-border: #ddd;
+  --disabled-bg: #e9ecef;
+  --set-card-bg: #f8f9fa;
+  --set-card-completed: #d4edda;
+  --progress-bg: #e0e0e0;
+  --back-button-bg: #e0e0e0;
+  --back-button-hover: #d0d0d0;
 }
 
 body {

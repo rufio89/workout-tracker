@@ -1,13 +1,17 @@
 .app {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
   padding: 20px;
 }
 
 header {
   text-align: center;
   color: white;
-  margin-bottom: 30px;
+  margin-bottom: 20px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 header h1 {
@@ -16,22 +20,55 @@ header h1 {
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
+.dark-mode-toggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dark-mode-toggle:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.global-progress {
+  max-width: 1200px;
+  margin: 0 auto 30px auto;
+  background: var(--card-bg);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 10px 30px var(--card-shadow);
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
 }
 
 .workout-selection {
-  background: white;
+  background: var(--card-bg);
   border-radius: 15px;
   padding: 30px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 30px var(--card-shadow);
   margin-bottom: 30px;
 }
 
 .workout-selection h2 {
   margin-top: 0;
-  color: #333;
+  color: var(--text-primary);
   font-size: 1.8rem;
 }
 
@@ -43,7 +80,7 @@ header h1 {
 }
 
 .workout-button {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
   border: none;
   border-radius: 10px;
   padding: 20px;
@@ -76,27 +113,29 @@ header h1 {
 }
 
 .add-workout h3 {
-  color: #333;
+  color: var(--text-primary);
   margin-top: 0;
 }
 
 .add-workout input {
   padding: 12px;
-  border: 2px solid #ddd;
+  border: 2px solid var(--input-border);
   border-radius: 8px;
   margin-right: 10px;
   font-size: 1rem;
   min-width: 200px;
+  background: var(--input-bg);
+  color: var(--text-primary);
 }
 
 .add-workout input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #2563eb;
 }
 
 .add-workout button {
   padding: 12px 24px;
-  background: #667eea;
+  background: #2563eb;
   color: white;
   border: none;
   border-radius: 8px;
@@ -106,14 +145,14 @@ header h1 {
 }
 
 .add-workout button:hover {
-  background: #5568d3;
+  background: #1d4ed8;
 }
 
 .workout-tracker {
-  background: white;
+  background: var(--card-bg);
   border-radius: 15px;
   padding: 30px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 30px var(--card-shadow);
   margin-bottom: 30px;
 }
 
@@ -121,27 +160,56 @@ header h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 30px;
+  margin-bottom: 20px;
 }
 
 .workout-header h2 {
   margin: 0;
-  color: #333;
+  color: var(--text-primary);
   font-size: 2rem;
+}
+
+.progress-section {
+  margin-bottom: 30px;
+}
+
+.progress-label {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 30px;
+  background: var(--progress-bg);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  border-radius: 15px;
+  transition: width 0.3s ease;
+  box-shadow: 0 2px 4px rgba(40, 167, 69, 0.3);
 }
 
 .back-button {
   padding: 10px 20px;
-  background: #e0e0e0;
+  background: var(--back-button-bg);
   border: none;
   border-radius: 8px;
   cursor: pointer;
   font-size: 1rem;
   transition: background 0.2s;
+  color: var(--text-primary);
 }
 
 .back-button:hover {
-  background: #d0d0d0;
+  background: var(--back-button-hover);
 }
 
 .sets-container {
@@ -151,21 +219,21 @@ header h1 {
 }
 
 .set-card {
-  background: #f8f9fa;
+  background: var(--set-card-bg);
   border-radius: 10px;
   padding: 20px;
-  border: 2px solid #e0e0e0;
+  border: 2px solid var(--border-color);
   transition: all 0.3s;
 }
 
 .set-card.completed {
-  background: #d4edda;
+  background: var(--set-card-completed);
   border-color: #28a745;
 }
 
 .set-card h3 {
   margin-top: 0;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .set-controls {
@@ -180,24 +248,26 @@ header h1 {
   align-items: center;
   gap: 10px;
   font-size: 1.1rem;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .set-controls input {
   padding: 10px;
-  border: 2px solid #ddd;
+  border: 2px solid var(--input-border);
   border-radius: 8px;
   font-size: 1.1rem;
   width: 80px;
+  background: var(--input-bg);
+  color: var(--text-primary);
 }
 
 .set-controls input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #2563eb;
 }
 
 .set-controls input:disabled {
-  background: #e9ecef;
+  background: var(--disabled-bg);
   cursor: not-allowed;
 }
 
@@ -213,7 +283,7 @@ header h1 {
 .timer-display {
   font-size: 1.3rem;
   font-weight: bold;
-  color: #333;
+  color: var(--text-primary);
   min-width: 80px;
   text-align: center;
 }
@@ -233,7 +303,7 @@ header h1 {
 
 .increment-button,
 .decrement-button {
-  background: #667eea;
+  background: #2563eb;
   color: white;
   width: 45px;
   height: 45px;
@@ -245,7 +315,7 @@ header h1 {
 
 .increment-button:hover:not(:disabled),
 .decrement-button:hover:not(:disabled) {
-  background: #5568d3;
+  background: #1d4ed8;
 }
 
 .increment-button:disabled,
@@ -333,15 +403,15 @@ header h1 {
 }
 
 .workout-history {
-  background: white;
+  background: var(--card-bg);
   border-radius: 15px;
   padding: 30px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 30px var(--card-shadow);
 }
 
 .workout-history h2 {
   margin-top: 0;
-  color: #333;
+  color: var(--text-primary);
   font-size: 1.8rem;
 }
 
@@ -352,10 +422,10 @@ header h1 {
 }
 
 .history-entry {
-  background: #f8f9fa;
+  background: var(--set-card-bg);
   border-radius: 10px;
   padding: 20px;
-  border: 2px solid #e0e0e0;
+  border: 2px solid var(--border-color);
 }
 
 .history-header {
@@ -366,14 +436,14 @@ header h1 {
 }
 
 .history-header strong {
-  color: #333;
+  color: var(--text-primary);
   font-size: 1.2rem;
   display: block;
   margin-bottom: 5px;
 }
 
 .history-date {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 0.9rem;
   display: block;
 }
@@ -402,12 +472,12 @@ header h1 {
 }
 
 .history-set {
-  background: white;
+  background: var(--card-bg);
   padding: 8px 15px;
   border-radius: 8px;
   font-size: 0.95rem;
-  color: #333;
-  border: 1px solid #ddd;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
 }
 
 @media (max-width: 768px) {

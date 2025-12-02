@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 function App() {
@@ -23,18 +23,62 @@ function App() {
   const [newWorkoutName, setNewWorkoutName] = useState('')
   const [newWorkoutCategory, setNewWorkoutCategory] = useState('')
   const [timers, setTimers] = useState({})
+  const [workoutProgress, setWorkoutProgress] = useState({})
+  const [darkMode, setDarkMode] = useState(() => {
+    // Check if user has a preference saved
+    const savedMode = localStorage.getItem('darkMode')
+    if (savedMode !== null) {
+      return savedMode === 'true'
+    }
+    // Otherwise default to light mode
+    return false
+  })
+
+  useEffect(() => {
+    // Apply dark mode class to document root
+    if (darkMode) {
+      document.documentElement.classList.add('dark-mode')
+      document.documentElement.classList.remove('light-mode')
+    } else {
+      document.documentElement.classList.remove('dark-mode')
+      document.documentElement.classList.add('light-mode')
+    }
+    // Save preference to localStorage
+    localStorage.setItem('darkMode', darkMode.toString())
+  }, [darkMode])
+
+  const toggleDarkMode = () => {
+    setDarkMode(prev => !prev)
+  }
 
   const selectWorkout = (workout) => {
+    // Save current workout progress before switching
+    let updatedProgress = workoutProgress
+    if (currentWorkout) {
+      Object.values(timers).forEach(timer => clearInterval(timer))
+      updatedProgress = {
+        ...workoutProgress,
+        [currentWorkout.id]: sets
+      }
+      setWorkoutProgress(updatedProgress)
+    }
+
     setCurrentWorkout(workout)
-    const repsToUse = workout.defaultReps || 10
-    const initialSets = Array.from({ length: 3 }, (_, i) => ({
-      id: i + 1,
-      reps: workout.isTimed ? 0 : repsToUse,
-      time: workout.isTimed ? 0 : 0,
-      completed: false,
-    }))
-    setSets(initialSets)
     setTimers({})
+
+    // Load saved progress or create new sets
+    if (updatedProgress[workout.id]) {
+      setSets(updatedProgress[workout.id])
+    } else {
+      const repsToUse = workout.defaultReps || 10
+      const initialSets = Array.from({ length: 3 }, (_, i) => ({
+        id: i + 1,
+        reps: workout.isTimed ? 0 : repsToUse,
+        time: workout.isTimed ? 0 : 0,
+        completed: false,
+      }))
+      setSets(initialSets)
+    }
   }
 
   const incrementReps = (setId) => {
@@ -75,6 +119,50 @@ function App() {
     ))
   }
 
+  const goBackToSelection = () => {
+    if (currentWorkout) {
+      // Clear all running timers
+      Object.values(timers).forEach(timer => clearInterval(timer))
+      // Save progress
+      setWorkoutProgress(prev => ({
+        ...prev,
+        [currentWorkout.id]: sets
+      }))
+      setTimers({})
+    }
+    setCurrentWorkout(null)
+  }
+
+  const calculateOverallProgress = () => {
+    if (workouts.length === 0) return 0
+
+    let totalCompletedSets = 0
+    let totalSets = 0
+
+    workouts.forEach(workout => {
+      // Use current sets if this is the active workout, otherwise use saved progress
+      let setsToCheck = null
+      if (currentWorkout && currentWorkout.id === workout.id) {
+        setsToCheck = sets
+      } else {
+        setsToCheck = workoutProgress[workout.id]
+      }
+
+      // Each workout has 3 sets by default
+      const setsCount = setsToCheck?.length || 3
+      totalSets += setsCount
+
+      if (setsToCheck && setsToCheck.length > 0) {
+        // Count completed sets
+        const completedCount = setsToCheck.filter(set => set.completed).length
+        totalCompletedSets += completedCount
+      }
+    })
+
+    if (totalSets === 0) return 0
+    return Math.round((totalCompletedSets / totalSets) * 100)
+  }
+
   const completeWorkout = () => {
     if (currentWorkout) {
       Object.values(timers).forEach(timer => clearInterval(timer))
@@ -88,6 +176,13 @@ function App() {
           date: new Date().toLocaleString(),
         },
       ])
+
+      // Save the completed sets to progress (keep them, don't delete)
+      setWorkoutProgress(prev => ({
+        ...prev,
+        [currentWorkout.id]: sets
+      }))
+
       setCurrentWorkout(null)
       setSets([
         { id: 1, reps: 0, completed: false },
@@ -121,7 +216,24 @@ function App() {
     <div className="app">
       <header>
         <h1>💪 Workout Tracker</h1>
+        <button className="dark-mode-toggle" onClick={toggleDarkMode}>
+          {darkMode ? '☀️' : '🌙'}
+        </button>
       </header>
+
+      <div className="global-progress">
+        <div className="progress-section">
+          <div className="progress-label">
+            Overall Progress: {calculateOverallProgress()}%
+          </div>
+          <div className="progress-bar-container">
+            <div
+              className="progress-bar-fill"
+              style={{ width: `${calculateOverallProgress()}%` }}
+            ></div>
+          </div>
+        </div>
+      </div>
 
       <div className="container">
         {!currentWorkout ? (
@@ -161,7 +273,7 @@ function App() {
           <div className="workout-tracker">
             <div className="workout-header">
               <h2>{currentWorkout.name}</h2>
-              <button className="back-button" onClick={() => setCurrentWorkout(null)}>
+              <button className="back-button" onClick={goBackToSelection}>
                 ← Back
               </button>
             </div>
