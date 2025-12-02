@@ -1,0 +1,450 @@
+.app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  color: white;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin: 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.workout-selection {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  margin-bottom: 30px;
+}
+
+.workout-selection h2 {
+  margin-top: 0;
+  color: #333;
+  font-size: 1.8rem;
+}
+
+.workout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.workout-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 10px;
+  padding: 20px;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.workout-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.workout-name {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.workout-category {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.add-workout {
+  border-top: 2px solid #eee;
+  padding-top: 25px;
+  margin-top: 25px;
+}
+
+.add-workout h3 {
+  color: #333;
+  margin-top: 0;
+}
+
+.add-workout input {
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  margin-right: 10px;
+  font-size: 1rem;
+  min-width: 200px;
+}
+
+.add-workout input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.add-workout button {
+  padding: 12px 24px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+.add-workout button:hover {
+  background: #5568d3;
+}
+
+.workout-tracker {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  margin-bottom: 30px;
+}
+
+.workout-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.workout-header h2 {
+  margin: 0;
+  color: #333;
+  font-size: 2rem;
+}
+
+.back-button {
+  padding: 10px 20px;
+  background: #e0e0e0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+.back-button:hover {
+  background: #d0d0d0;
+}
+
+.sets-container {
+  display: grid;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.set-card {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 20px;
+  border: 2px solid #e0e0e0;
+  transition: all 0.3s;
+}
+
+.set-card.completed {
+  background: #d4edda;
+  border-color: #28a745;
+}
+
+.set-card h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+.set-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.set-controls label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.set-controls input {
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  width: 80px;
+}
+
+.set-controls input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.set-controls input:disabled {
+  background: #e9ecef;
+  cursor: not-allowed;
+}
+
+.reps-controls,
+.timer-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+}
+
+.reps-display,
+.timer-display {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #333;
+  min-width: 80px;
+  text-align: center;
+}
+
+.increment-button,
+.decrement-button,
+.start-button,
+.stop-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s;
+  font-weight: bold;
+}
+
+.increment-button,
+.decrement-button {
+  background: #667eea;
+  color: white;
+  width: 45px;
+  height: 45px;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.increment-button:hover:not(:disabled),
+.decrement-button:hover:not(:disabled) {
+  background: #5568d3;
+}
+
+.increment-button:disabled,
+.decrement-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.start-button {
+  background: #28a745;
+  color: white;
+  padding: 12px 30px;
+}
+
+.start-button:hover:not(:disabled) {
+  background: #218838;
+}
+
+.start-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.stop-button {
+  background: #dc3545;
+  color: white;
+  padding: 12px 30px;
+}
+
+.stop-button:hover {
+  background: #c82333;
+}
+
+.complete-button,
+.undo-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.complete-button {
+  background: #28a745;
+  color: white;
+}
+
+.complete-button:hover {
+  background: #218838;
+}
+
+.undo-button {
+  background: #ffc107;
+  color: #333;
+}
+
+.undo-button:hover {
+  background: #e0a800;
+}
+
+.finish-button {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: bold;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.finish-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.finish-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.workout-history {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.workout-history h2 {
+  margin-top: 0;
+  color: #333;
+  font-size: 1.8rem;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.history-entry {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 20px;
+  border: 2px solid #e0e0e0;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.history-header strong {
+  color: #333;
+  font-size: 1.2rem;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.history-date {
+  color: #666;
+  font-size: 0.9rem;
+  display: block;
+}
+
+.delete-button {
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 1.3rem;
+  line-height: 1;
+  transition: background 0.2s;
+}
+
+.delete-button:hover {
+  background: #c82333;
+}
+
+.history-sets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.history-set {
+  background: white;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+@media (max-width: 768px) {
+  .app {
+    padding: 10px;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .workout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .add-workout input {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+
+  .add-workout button {
+    width: 100%;
+  }
+
+  .workout-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .set-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .set-controls input {
+    width: 100%;
+  }
+}
